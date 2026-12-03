@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+#training data
+data/*
+!data/README.md
+
+#model checkpoints
+checkpoints/*
+!checkpoints/.gitkeep
+
+*.pt
+*.pth
+*.ckpt
+
+#outputs from model runs
+outputs/*
