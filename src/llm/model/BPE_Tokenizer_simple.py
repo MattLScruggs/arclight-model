@@ -42,18 +42,31 @@ class BPETokenizerSimple:
             for token in tokens
         ]
 
+        def report_vocab(size):
+            percent = (size / vocab_size) * 100 if vocab_size > 0 else 100
+            print(
+                f"\rVocabulary size: {size}/{vocab_size} ({percent:.1f}%)",
+                end="",
+                flush=True,
+            )
+
+        report_vocab(len(self.vocab))
+
         for new_id in range(len(self.vocab), vocab_size):
             pair_id = self.find_freq_pair(token_id_sequences, mode="most")
             if pair_id is None:
                 break
             token_id_sequences = self.replace_pair(token_id_sequences, pair_id, new_id)
             self.bpe_merges[pair_id] = new_id
+            report_vocab(new_id + 1)
 
         for (p0, p1), new_id in self.bpe_merges.items():
             merged_token = self.vocab[p0] + self.vocab[p1]
             self.vocab[new_id] = merged_token
             self.inverse_vocab[merged_token] = new_id
-
+        
+        report_vocab(len(self.vocab))
+        print()
 
     def encode(self, text, allowed_special=None):
         """
