@@ -2,7 +2,6 @@ from collections import Counter, deque
 from functools import lru_cache
 import re
 import json
-import os
 
 
 class BPETokenizerSimple:
