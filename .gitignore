@@ -223,8 +223,8 @@ __marimo__/
 .streamlit/secrets.toml
 
 #training data
-data/*
-!data/README.md
+src/data/*
+!src/data/README.md
 
 #model checkpoints
 checkpoints/*
@@ -235,4 +235,4 @@ checkpoints/*
 *.ckpt
 
 #outputs from model runs
-outputs/*
+src/outputs/*
