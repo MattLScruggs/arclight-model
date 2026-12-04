@@ -52,11 +52,17 @@ class BPETokenizerSimple:
 
         report_vocab(len(self.vocab))
 
+        pair_counts = self._count_freq_pairs(token_id_sequences)
         for new_id in range(len(self.vocab), vocab_size):
-            pair_id = self.find_freq_pair(token_id_sequences, mode="most")
+            pair_id = self._find_freq_pair_in_counts(pair_counts, mode="most")
             if pair_id is None:
                 break
-            token_id_sequences = self.replace_pair(token_id_sequences, pair_id, new_id)
+            token_id_sequences, pair_counts = self.replace_pair(
+                token_id_sequences,
+                pair_id,
+                new_id,
+                return_pair_counts=True,
+            )
             self.bpe_merges[pair_id] = new_id
             report_vocab(new_id + 1)
 
@@ -256,12 +262,19 @@ class BPETokenizerSimple:
 
     @staticmethod
     def find_freq_pair(token_id_sequences, mode="most"):
-        pairs = Counter(
+        pairs = BPETokenizerSimple._count_freq_pairs(token_id_sequences)
+        return BPETokenizerSimple._find_freq_pair_in_counts(pairs, mode)
+
+    @staticmethod
+    def _count_freq_pairs(token_id_sequences):
+        return Counter(
             pair
             for token_ids in token_id_sequences
             for pair in zip(token_ids, token_ids[1:])
         )
 
+    @staticmethod
+    def _find_freq_pair_in_counts(pairs, mode="most"):
         if not pairs:
             return None
 
@@ -273,8 +286,9 @@ class BPETokenizerSimple:
             raise ValueError("Invalid mode. Choose 'most' or 'least'.")
 
     @staticmethod
-    def replace_pair(token_id_sequences, pair_id, new_id):
+    def replace_pair(token_id_sequences, pair_id, new_id, return_pair_counts=False):
         replaced_sequences = []
+        pair_counts = Counter() if return_pair_counts else None
 
         for token_ids in token_id_sequences:
             dq = deque(token_ids)
@@ -283,12 +297,16 @@ class BPETokenizerSimple:
             while dq:
                 current = dq.popleft()
                 if dq and (current, dq[0]) == pair_id:
-                    replaced.append(new_id)
+                    current = new_id
                     dq.popleft()
-                else:
-                    replaced.append(current)
+
+                if pair_counts is not None and replaced:
+                    pair_counts[(replaced[-1], current)] += 1
+                replaced.append(current)
 
             replaced_sequences.append(replaced)
 
+        if return_pair_counts:
+            return replaced_sequences, pair_counts
         return replaced_sequences
     
