@@ -7,7 +7,7 @@ import time
 
 FILE_PATH = Path(__file__).parent / "data" / "tokenizer_data" / "epi_1.jsonl"
 OUTPUT_PATH = Path(__file__).parent / "utils" / "tokenizer"
-MAX_LINES = 5 #this is to test breakeven point for corpus size to train tokenizer on
+MAX_LINES = 5 
 VOCAB_SIZE = 32768
 
 
