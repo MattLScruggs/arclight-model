@@ -5,9 +5,9 @@ import time
 
 ## Configuration
 
-FILE_PATH = Path(__file__).parent / "data" / "tokenizer_data" / "epi_1.jsonl"
+FILE_PATH = Path(__file__).parent / "data" / "tokenizer_data" / "epi_0.jsonl"
 OUTPUT_PATH = Path(__file__).parent / "utils" / "tokenizer"
-MAX_LINES = 5 
+MAX_LINES = None 
 VOCAB_SIZE = 32768
 
 
