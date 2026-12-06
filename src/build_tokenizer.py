@@ -5,34 +5,44 @@ import time
 
 ## Configuration
 
-FILE_PATH = Path(__file__).parent / "data" / "tokenizer_data" / "epi_0.jsonl"
+FILE_PATH = Path(__file__).parent / "data" / "tokenizer_data" / "epi_1.jsonl"
 OUTPUT_PATH = Path(__file__).parent / "utils" / "tokenizer"
-MAX_LINES = None 
+MAX_LINES = None
+SELECTED_LINES = [1, 6, 7,8, 11, 13, 17] # Example: [1, 3, 5]
 VOCAB_SIZE = 32768
 
 
 text_data = []
+names_data=[]
 lines_read = 0
+line_number = 0
 
 with open(FILE_PATH, "r", encoding="utf-8") as file:
     for line in file:
+        line_number += 1
+        if SELECTED_LINES is not None and line_number not in SELECTED_LINES:
+            continue
+
         if not line.strip():
             continue
 
         data = json.loads(line)
 
         text = data.get("text")
+        source_name = data.get("source").rsplit("/", 1)[-1]
 
         if isinstance(text, str) and text:
             text_data.append(text)
+            names_data.append(source_name)
             lines_read += 1
 
-        if MAX_LINES is not None and lines_read >= MAX_LINES:
+        if SELECTED_LINES is None and MAX_LINES is not None and lines_read >= MAX_LINES:
             break
 
 flattened_text = "\n\n".join(text_data)
 
 print(f"Training records: {lines_read:,}")
+print(f"Files used: {names_data if names_data else 'N/A'}")
 print(f"Training characters: {len(flattened_text):,}")
 print(f"Target vocabulary size: {VOCAB_SIZE:,}")
 print()
