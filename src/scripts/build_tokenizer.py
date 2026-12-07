@@ -1,4 +1,4 @@
-from model.Tokenizer import Create_Tokenizer
+from model.Tokenizer import BPETokenizer
 import json
 from pathlib import Path
 import time
@@ -49,7 +49,7 @@ print()
 
 
 
-tokenizer=Create_Tokenizer()
+tokenizer=BPETokenizer()
 
 start_time = time.perf_counter()
 

@@ -2,10 +2,10 @@ from pathlib import Path
 
 import torch
 from torch.utils.data import DataLoader, Dataset
-from model.Tokenizer import Create_Tokenizer
+from model.Tokenizer import BPETokenizer
 
 
-class Create_Dataset(Dataset):
+class CreateDataset(Dataset):
     def __init__(self, txt, tokenizer, max_length, stride):
         self.input_ids = []
         self.target_ids = []
@@ -25,15 +25,15 @@ class Create_Dataset(Dataset):
         return self.input_ids[idx], self.target_ids[idx]
 
 
-def Create_Dataloader(txt, batch_size = 512, max_length = 256, stride = 256, shuffle = True, drop_last = True, num_workers = 0):
+def create_dataloader(txt, batch_size = 512, max_length = 256, stride = 256, shuffle = True, drop_last = True, num_workers = 0):
     tokenizer_path = Path(__file__).resolve().parent.parent / "utils" / "tokenizer"
-    tokenizer = Create_Tokenizer()
+    tokenizer = BPETokenizer()
     tokenizer.load_vocab_and_merges(
         vocab_path=tokenizer_path / "vocab.json",
         bpe_merges_path=tokenizer_path / "bpe_merges.json",
     )
 
-    dataset = Create_Dataset(txt, tokenizer, max_length, stride)
+    dataset = CreateDataset(txt, tokenizer, max_length, stride)
     
     dataloader = DataLoader(
         dataset,

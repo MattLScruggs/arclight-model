@@ -4,7 +4,7 @@ import re
 import json
 
 
-class Create_Tokenizer:
+class BPETokenizer:
     def __init__(self):
         self.vocab = {}
         self.inverse_vocab = {}
