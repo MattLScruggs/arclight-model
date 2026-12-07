@@ -262,8 +262,8 @@ class BPETokenizer:
 
     @staticmethod
     def find_freq_pair(token_id_sequences, mode="most"):
-        pairs = Create_Tokenizer._count_freq_pairs(token_id_sequences)
-        return Create_Tokenizer._find_freq_pair_in_counts(pairs, mode)
+        pairs = BPETokenizer._count_freq_pairs(token_id_sequences)
+        return BPETokenizer._find_freq_pair_in_counts(pairs, mode)
 
     @staticmethod
     def _count_freq_pairs(token_id_sequences):
