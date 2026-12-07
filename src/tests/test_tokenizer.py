@@ -1,4 +1,4 @@
-from model.BPETokenizer import BPETokenizerSimple
+from model.Tokenizer import Create_Tokenizer
 from pathlib import Path
 
 
@@ -43,7 +43,7 @@ TEST_TEXT = f"{TEST_REQUEST}\n\n{TEST_PASSAGE}"
 # Load tokenizer
 
 
-tokenizer = BPETokenizerSimple()
+tokenizer = Create_Tokenizer()
 
 tokenizer.load_vocab_and_merges(
     vocab_path=TOKENIZER_PATH / "vocab.json",

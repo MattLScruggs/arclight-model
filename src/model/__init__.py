@@ -1,3 +1,3 @@
-from .BPETokenizer import BPETokenizerSimple
+from .Tokenizer import Create_Tokenizer
 
-__all__ = ["BPETokenizerSimple"]
+__all__ = ["Create_Tokenizer"]
