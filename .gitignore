@@ -236,3 +236,5 @@ checkpoints/*
 
 #outputs from model runs
 src/outputs/*
+
+.vscode/*
