@@ -1,4 +1,4 @@
-from BPETokenizer import BPETokenizerSimple
+from model.BPETokenizer import BPETokenizerSimple
 import json
 from pathlib import Path
 import time

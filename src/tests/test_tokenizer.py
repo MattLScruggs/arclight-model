@@ -1,4 +1,4 @@
-from BPETokenizer import BPETokenizerSimple
+from model.BPETokenizer import BPETokenizerSimple
 from pathlib import Path
 
 
