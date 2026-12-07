@@ -55,11 +55,6 @@ python -m pip install -e .
 python -m pip install -r requirements.txt
 ```
 
-The checked-in tokenizer JSON artifacts are already available under
-`src\utils\tokenizer`. The preprocessing utilities have additional dependencies
-such as Beautiful Soup and Hugging Face Datasets, which are not currently
-declared completely in `requirements.txt`.
-
 ## Current components
 
 ### BPE tokenizer
@@ -160,10 +155,6 @@ dataset = Create_Dataset(
 inputs, targets = dataset[0]
 ```
 
-`Create_Dataloader` currently creates a new, untrained, unloaded
-`Create_Tokenizer`. Callers should pass a preconfigured tokenizer to the
-dataset directly or update the loader before using it for real model data.
-
 ### Causal multi-head self-attention
 
 `src\model\Attention.py` defines `MHAttention`, a `torch.nn.Module` that accepts
@@ -208,11 +199,8 @@ dataset-preparation functions:
 | --- | --- |
 | `clean_epub_boilerplate(epub_path)` | Opens an EPUB ZIP archive, follows the OPF spine, removes common boilerplate files and HTML containers, strips selected legal lines, and returns the remaining text. |
 | `build_jsonl_dataset(epub_file_list, output_jsonl_path)` | Runs EPUB cleaning for a list of files and writes JSONL records containing `source`, `text`, and `word_count`. |
-| `load_hf_dataset_to_disk(dataset_name, output_dir)` | Loads a Hugging Face dataset and saves its native dataset representation with `Dataset.save_to_disk`. Despite its docstring, it does not currently write JSONL. |
+| `load_hf_dataset_to_disk(dataset_name, output_dir)` | Loads a Hugging Face dataset and saves it as split JSONL files.
 
-This module is a work in progress: several required imports are missing, and
-the full preprocessing dependency set is not represented in the project
-metadata.
 
 ### Tokenizer training script
 
@@ -226,10 +214,6 @@ workflow:
 5. write `vocab.json` and `bpe_merges.json`; and
 6. report corpus and timing statistics.
 
-The script currently resolves its `data` and `utils` paths relative to
-`src\scripts`, while the checked-in directories live under `src\data` and
-`src\utils`. Those path constants need to be corrected before the script can be
-run directly from the current layout.
 
 ### Tokenizer evaluation script
 
@@ -248,9 +232,6 @@ It reports:
 - bytes per token; and
 - round-trip success.
 
-Like the training script, its tokenizer-artifact path is currently resolved
-relative to `src\tests` instead of `src`, so it requires a path correction
-before direct execution.
 
 ## Package exports
 
@@ -260,8 +241,6 @@ before direct execution.
 from model import Create_Tokenizer, MHAttention, Create_Dataset
 ```
 
-`Create_Dataloader` is not re-exported from the package and is imported from
-`model.DataLoader`.
 
 ## Data and generated artifacts
 

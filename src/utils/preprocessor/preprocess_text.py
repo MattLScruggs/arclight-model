@@ -6,7 +6,8 @@ import pandas as pd
 from datasets import load_dataset, DatasetDict, load_from_disk
 import os
 import shutil
-
+import xml.etree.ElementTree as ElementTree
+from bs4 import BeautifulSoup
 
 
 #######
@@ -111,7 +112,10 @@ def build_jsonl_dataset(epub_file_list, output_jsonl_path):
 def load_hf_dataset_to_disk(dataset_name, output_dir):
     """Loads a Hugging Face dataset and saves it to disk in JSONL format."""
     dataset = load_dataset(dataset_name)
-    dataset.save_to_disk(output_dir)
+    for split, split_dataset in dataset.items():
+        split_dataset.to_json(f"{output_dir}/output-{split}.jsonl")
+
+print("Dataset saved as JSONL files.")
 
 
 

@@ -5,8 +5,8 @@ import time
 
 ## Configuration
 
-FILE_PATH = Path(__file__).parent / "data" / "tokenizer_data" / "epi_1.jsonl"
-OUTPUT_PATH = Path(__file__).parent / "utils" / "tokenizer"
+FILE_PATH = Path(__file__).resolve().parent.parent / "data" / "tokenizer_data" / "epi_1.jsonl"
+OUTPUT_PATH = Path(__file__).resolve().parent.parent / "utils" / "tokenizer"
 MAX_LINES = None
 SELECTED_LINES = [1, 6, 7,8, 11, 13, 17] # Example: [1, 3, 5]
 VOCAB_SIZE = 32768

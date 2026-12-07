@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import torch
 from torch.utils.data import DataLoader, Dataset
 from model.Tokenizer import Create_Tokenizer
@@ -24,8 +26,12 @@ class Create_Dataset(Dataset):
 
 
 def Create_Dataloader(txt, batch_size = 512, max_length = 256, stride = 256, shuffle = True, drop_last = True, num_workers = 0):
-   
+    tokenizer_path = Path(__file__).resolve().parent.parent / "utils" / "tokenizer"
     tokenizer = Create_Tokenizer()
+    tokenizer.load_vocab_and_merges(
+        vocab_path=tokenizer_path / "vocab.json",
+        bpe_merges_path=tokenizer_path / "bpe_merges.json",
+    )
 
     dataset = Create_Dataset(txt, tokenizer, max_length, stride)
     

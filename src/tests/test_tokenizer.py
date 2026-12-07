@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 TOKENIZER_PATH = (
-    Path(__file__).parent
+    Path(__file__).resolve().parent.parent
     / "utils"
     / "tokenizer"
 )
